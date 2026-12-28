@@ -1,0 +1,35 @@
+name: UI and API tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build test image
+        run: docker compose build
+      - name: Run tests
+        run: docker compose run --rm tests
+      - name: Generate Allure HTML report
+        if: always()
+        run: |
+          if [ -d allure-results ] && [ "$(find allure-results -type f | wc -l)" -gt 0 ]; then
+            docker compose run --rm tests mvn -B allure:report
+          else
+            echo "No Allure results were generated."
+          fi
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-avrora-test-reports
+          path: |
+            allure-results/
+            target/surefire-reports/
+            target/site/allure-maven-plugin/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,16 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: project-avrora-tests:local
+    environment:
+      BASE_URL: ${BASE_URL:-https://demoqa.com}
+      API_URL: ${API_URL:-https://demoqa.com}
+      BROWSER_HEADLESS: "true"
+      TIMEOUT_MS: ${TIMEOUT_MS:-15000}
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./target/surefire-reports:/app/target/surefire-reports
+      - ./target/site/allure-maven-plugin:/app/target/site/allure-maven-plugin
+    command: ["mvn","-B","clean","test"]
