@@ -87,7 +87,6 @@ public class LinksUiTest extends BaseUiTest {
                 .contains("403")
                 .contains("Forbidden");
 
-
         Response responseNotFound = page.waitForResponse(
                 resp -> resp.url().contains("/invalid-url"),
                 linksPage::clickNotFoundLinks

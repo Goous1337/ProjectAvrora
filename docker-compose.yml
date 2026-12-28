@@ -1,3 +1,4 @@
+
 services:
   tests:
     build:
@@ -11,6 +12,4 @@ services:
       TIMEOUT_MS: ${TIMEOUT_MS:-15000}
     volumes:
       - ./allure-results:/app/allure-results
-      - ./target/surefire-reports:/app/target/surefire-reports
-      - ./target/site/allure-maven-plugin:/app/target/site/allure-maven-plugin
-    command: ["mvn","-B","clean","test"]
+    command: ["mvn", "-B", "clean", "test"]
