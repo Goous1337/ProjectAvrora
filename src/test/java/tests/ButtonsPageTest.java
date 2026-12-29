@@ -11,7 +11,7 @@ public class ButtonsPageTest extends BaseUiTest {
 
     @Test
     @DisplayName("Checking all three button clicks")
-    void clickedButtonsTest(){
+    void clickedButtonsTest() {
 
         ButtonsPage buttonsPage = new ButtonsPage(page);
         buttonsPage.open();

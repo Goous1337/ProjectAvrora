@@ -17,13 +17,26 @@ public abstract class BaseUiTest {
 
     @RegisterExtension
     protected final TestWatcher resourceWatcher = new TestWatcher() {
-        @Override public void testFailed(ExtensionContext context, Throwable cause) {
+        @Override
+        public void testFailed(ExtensionContext context, Throwable cause) {
             attachFailureEvidence();
             closeResources();
         }
-        @Override public void testSuccessful(ExtensionContext context) { closeResources(); }
-        @Override public void testAborted(ExtensionContext context, Throwable cause) { closeResources(); }
-        @Override public void testDisabled(ExtensionContext context, java.util.Optional<String> reason) { closeResources(); }
+
+        @Override
+        public void testSuccessful(ExtensionContext context) {
+            closeResources();
+        }
+
+        @Override
+        public void testAborted(ExtensionContext context, Throwable cause) {
+            closeResources();
+        }
+
+        @Override
+        public void testDisabled(ExtensionContext context, java.util.Optional<String> reason) {
+            closeResources();
+        }
     };
 
     @BeforeEach
@@ -46,7 +59,13 @@ public abstract class BaseUiTest {
     }
 
     private void closeResources() {
-        if (browser != null) { browser.close(); browser = null; }
-        if (playwright != null) { playwright.close(); playwright = null; }
+        if (browser != null) {
+            browser.close();
+            browser = null;
+        }
+        if (playwright != null) {
+            playwright.close();
+            playwright = null;
+        }
     }
 }

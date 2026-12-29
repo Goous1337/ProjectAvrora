@@ -1,4 +1,3 @@
-
 services:
   tests:
     build:
@@ -12,4 +11,4 @@ services:
       TIMEOUT_MS: ${TIMEOUT_MS:-15000}
     volumes:
       - ./allure-results:/app/allure-results
-    command: ["mvn", "-B", "clean", "test"]
+    command: [ "mvn", "-B", "clean", "test" ]

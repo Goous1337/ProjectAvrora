@@ -16,7 +16,7 @@ public class LinksUiTest extends BaseUiTest {
     void clickLinksTest() {
         LinksPage linksPage = new LinksPage(page);
         linksPage.open();
-        
+
         Page homeLinks = page.waitForPopup(linksPage::clickHomeLink);
         Page dynamicLinks = page.waitForPopup(linksPage::clickDynamicLink);
 

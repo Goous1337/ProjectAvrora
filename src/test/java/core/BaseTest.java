@@ -6,12 +6,12 @@ import org.junit.jupiter.api.BeforeEach;
 
 public abstract class BaseTest {
 
-        protected BookClient bookClient;
-        protected AccountClient accountClient;
+    protected BookClient bookClient;
+    protected AccountClient accountClient;
 
-        @BeforeEach
-        void setUpBase() {
-            bookClient = new BookClient();
-            accountClient = new AccountClient();
-        }
+    @BeforeEach
+    void setUpBase() {
+        bookClient = new BookClient();
+        accountClient = new AccountClient();
+    }
 }

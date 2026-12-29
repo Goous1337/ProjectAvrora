@@ -13,7 +13,8 @@ public class RandomDataGenerator {
     private static final String[] DEPARTMENTS = {"QA", "Development", "DevOps", "HR", "Sales", "Marketing", "Support"};
 
     // Утилитарный класс — нельзя создать экземпляр
-    private RandomDataGenerator() {}
+    private RandomDataGenerator() {
+    }
 
     // 1. Генерация имени
     public static String getFirstName() {

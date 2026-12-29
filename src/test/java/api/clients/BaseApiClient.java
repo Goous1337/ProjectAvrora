@@ -7,13 +7,13 @@ import static io.restassured.RestAssured.given;
 
 public class BaseApiClient {
 
-        protected RequestSpecification spec;
+    protected RequestSpecification spec;
 
-        public BaseApiClient() {
-            this.spec = given()
-                    .baseUri(TestConfig.apiUrl())
-                    .contentType("application/json")
-                    .accept("application/json");
-        }
+    public BaseApiClient() {
+        this.spec = given()
+                .baseUri(TestConfig.apiUrl())
+                .contentType("application/json")
+                .accept("application/json");
+    }
 
 }
