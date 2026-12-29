@@ -1,19 +1,29 @@
 name: UI and API tests
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - name: Build test image
         run: docker compose build
-      - name: Run tests
-        run: docker compose run --rm tests
+
+      - name: Run UI tests
+        run: docker compose run --rm tests mvn -B clean test '-Dtest=*UiTest,*PageTest'
+
+      - name: Run API tests
+        if: always()
+        run: docker compose run --rm tests mvn -B test '-Dtest=*ApiTest'
+
       - name: Generate Allure HTML report
         if: always()
         run: |
@@ -22,6 +32,7 @@ jobs:
           else
             echo "No Allure results were generated."
           fi
+
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
